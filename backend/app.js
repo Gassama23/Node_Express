@@ -5,12 +5,13 @@ const mongoose = require('mongoose');
 const stuffRoutes = require('./routes/stuff');
 const userRoutes = require('./routes/user');
 
-mongoose.connect('mongodb+srv://idrissag97_db_user:r98dXeyW07bFYU3F@cluster0.t97xljh.mongodb.net/testDB?retryWrites=true&w=majority',)
+mongoose.connect(
+    'mongodb://idrissag97_db_user:1DQcw8HbrpVSWS5z@ac-zg5iupj-shard-00-00.t97xljh.mongodb.net:27017,ac-zg5iupj-shard-00-01.t97xljh.mongodb.net:27017,ac-zg5iupj-shard-00-02.t97xljh.mongodb.net:27017/test?ssl=true&replicaSet=atlas-tozmve-shard-0&authSource=admin&retryWrites=true&w=majority'
+)
     .then(() => console.log('Connexion à MongoDB réussie !'))
     .catch(() => console.log('Connexion à MongoDB échouée !'));
 
 const app = express();
-
 app.use(express.json());
 
 app.use((req, res, next) => {
